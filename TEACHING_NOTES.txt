@@ -1,0 +1,30 @@
+ZERO LEVEL TEACHING NOTES (NO ROLE BASE)
+
+1. MINIMAL API
+- Controller nahi
+- Sirf Program.cs
+- Easy to understand
+
+2. MICROSERVICE
+- Ek API = ek kaam
+- Example: Calculator (/sum)
+
+3. JWT
+- Digital pass
+- Login se milta hai
+- Secure API ke liye chahiye
+
+FLOW:
+Login → Token → Authorization Header → Secure API
+
+4. CORS
+- Browser security
+- Frontend allow karna
+
+DEMO FLOW:
+1. GET /
+2. GET /sum/5/10
+3. POST /login
+4. Copy token
+5. Swagger → Authorize
+6. GET /profile
