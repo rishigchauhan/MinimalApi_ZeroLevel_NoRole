@@ -60,7 +60,12 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 // JWT Key
-var jwtKey = "540c323c69cfca644f111106c58cd2ca5ef43c493c40e52541365814b44330e7";
+// Never hardcode a signing key. Read it from configuration (user-secrets locally,
+// an environment variable such as Jwt__Key in production).
+// If none is set, a random demo key is made at startup, so tokens stop working
+// after the app restarts. That is fine for learning, not for real apps.
+var jwtKey = builder.Configuration["Jwt:Key"]
+    ?? Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 .AddJwtBearer(options =>
